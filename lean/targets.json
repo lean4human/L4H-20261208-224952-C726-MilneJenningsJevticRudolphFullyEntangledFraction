@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224952-C726-MilneJenningsJevticRudolphFullyEntangledFraction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every two-qubit density matrix $\\rho$, let $c(\\rho)=\\lVert\\vec c(\\rho)\\rVert_2$ be the Euclidean length of the centre of Alice's steering ellipsoid. The fully entangled fraction is\n\\[\nf(\\rho)=\\max_{\\lvert\\phi\\rangle}\\langle\\phi\\lvert\\rho\\rvert\\phi\\rangle,\n\\]\nwhere the maximum is over unit vectors whose two reduced density matrices are both $I_2/2$.\n\nProve or disprove that $f(\\rho)\\le 1-c(\\rho)/2$ for all $\\rho$ and that the bound is sharp at every centre length. Precisely, for every real $t\\in[0,1]$ there is a two-qubit density matrix $\\rho$ with $c(\\rho)=t$ and $f(\\rho)=1-t/2$.",
+          "title": "Milne–Jennings–Jevtic–Rudolph Conjecture 2 on the fully entangled fraction",
+          "value": "The conjecture gives the optimal maximally entangled overlap at each ellipsoid centre length for arbitrary two-qubit states. Via the fidelity relation in §V, this also determines the best teleportation fidelity at each centre length."
+        },
+        "zh": {
+          "statement": "对任意双量子比特密度矩阵 $\\rho$，记 $c(\\rho)=\\lVert\\vec c(\\rho)\\rVert_2$ 为 Alice 的量子导引椭球中心的欧氏长度。完全纠缠分数定义为\n\\[\nf(\\rho)=\\max_{\\lvert\\phi\\rangle}\\langle\\phi\\lvert\\rho\\rvert\\phi\\rangle,\n\\]\n其中最大值取遍两个约化密度矩阵均为 $I_2/2$ 的单位向量。\n\n证明或否证如下命题。对所有 $\\rho$，有 $f(\\rho)\\le 1-c(\\rho)/2$，且上界在每个中心长度上均可达到。具体而言，对每个实数 $t\\in[0,1]$，存在双量子比特密度矩阵 $\\rho$ 使得 $c(\\rho)=t$ 且 $f(\\rho)=1-t/2$。",
+          "title": "Milne–Jennings–Jevtic–Rudolph 关于完全纠缠分数的猜想 2",
+          "value": "该猜想确定了任意双量子比特态在每个导引椭球中心长度下的最大纠缠态重叠。结合原文第 V 节中的保真度关系，也可确定每个中心长度下的最高隐形传态保真度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antony Milne",
+          "David Jennings",
+          "Sania Jevtic",
+          "Terry Rudolph"
+        ],
+        "locator": "arXiv:1404.3951v2, §V, Conjecture 2 (p. 4), with the definition of the fully entangled fraction in §III (p. 2).",
+        "path": "README.md",
+        "prior_credit": "Milne, Jennings, Jevtic and Rudolph prove the canonical-state optimum in Theorem 3 and pose the general-state bound in Conjecture 2 with numerical evidence in Figure 2. Jevtic, Pusey, Jennings and Rudolph give the centre formula and pure Bob marginal convention. TrureTuring proves the general bound and exact attainment at every centre length in SteeringEllipsoidFullyEntangledFraction.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "revision": "fa1446981ceab37d3838d8587cc16159fef964d5",
+        "sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51"
+      },
+      "state": "preparing",
+      "target_digest": "51c7db3b950c6e1857dbd5de790b6fcfbf7bf7ed98da9ac19ae146dbe3387012"
+    }
+  }
 }
