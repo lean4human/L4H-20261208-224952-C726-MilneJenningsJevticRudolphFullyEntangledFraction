@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-deficient states and product states are included.",
+      "clause": "two-qubit-density",
+      "conclusion": "The domain includes canonical, noncanonical, entangled and separable states.",
+      "definitions": "Fin 2 × Fin 2 indexes the computational basis of the joint Hilbert space, with Alice as the first factor.",
+      "dependencies": "Mathlib complex matrices, positive semidefiniteness and trace.",
+      "hypotheses": "Positive semidefinite and trace one. Mathlib positive semidefiniteness includes Hermiticity.",
+      "nonvacuity": "I₄/4 and each Bell projector satisfy both density assumptions.",
+      "quantifiers": "The inequality ranges over every two-qubit density operator. The sharpness witness ranges over the same domain.",
+      "scope_and_credit": "Milne, Jennings, Jevtic and Rudolph explicitly pass from canonical to general two-qubit states in §V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If Bob’s marginal is pure, the joint state is a product and the formula uses Alice’s Bloch vector. When b = 0, it also reduces to a.",
+      "clause": "alice-steering-centre",
+      "conclusion": "The centre belongs to Alice’s steered set. The conjecture depends on its Euclidean length.",
+      "definitions": "Pauli expectations give a, b and the rows of T. Their traces are real on density operators. The norm is the square root of the sum of the squares.",
+      "dependencies": "Kronecker products, Pauli matrices, trace and real square root.",
+      "hypotheses": "The Bob marginal is a trace-one positive semidefinite qubit operator, so its Bloch length is at most one.",
+      "nonvacuity": "Bell states use the b = 0 branch. The |00⟩ projector uses the pure Bob marginal branch.",
+      "quantifiers": "The centre is evaluated for the state under consideration. Pauli indices run over X, Y and Z.",
+      "scope_and_credit": "Section I fixes the steering direction. Jevtic, Pusey, Jennings and Rudolph give the centre formula and the pure marginal case in arXiv:1303.4724v2, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A global phase leaves the projector and overlap invariant. The same definition applies to density matrices of every rank.",
+      "clause": "fully-entangled-overlap",
+      "conclusion": "The admissible vectors form a nonempty closed subset of a compact unit sphere, and the overlap is continuous. Thus Lean’s real supremum equals the source maximum.",
+      "definitions": "The two partial traces of the rank-one projector are both I₂/2, the unit-vector characterization of maximal entanglement by Schmidt decomposition. The overlap is the real expectation of ρ in e.",
+      "dependencies": "The two explicit partial traces, vector norms, matrix-vector multiplication and the conditional supremum of a real set.",
+      "hypotheses": "The vector has norm one. The density operator is Hermitian, so the overlap is real.",
+      "nonvacuity": "The unit vector (|00⟩ + |11⟩)/√2 has both marginals I₂/2.",
+      "quantifiers": "The overlap is maximized over every maximally entangled pure vector of the two qubits.",
+      "scope_and_credit": "Section III defines the overlap maximization. The target uses it directly on ρ without a local filtering optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side is 1 at c = 0 and 1/2 at c = 1.",
+      "clause": "general-upper-bound",
+      "conclusion": "The first conjunct is f(ρ) ≤ 1 − c(ρ)/2.",
+      "definitions": "f is the maximum maximally entangled overlap and c is the Euclidean length of Alice’s ellipsoid centre.",
+      "dependencies": "The previously defined density domain, centre and overlap.",
+      "hypotheses": "The state is positive semidefinite and trace one.",
+      "nonvacuity": "The Bell-state and pure-product examples exhibit the two endpoints and satisfy the state hypotheses.",
+      "quantifiers": "Every ρ in the density domain is subject to the bound at its own centre length.",
+      "scope_and_credit": "Conjecture 2 in §V, p. 4 gives this formula for a general state. Figure 2 supplies numerical evidence. Theorem 3 establishes the canonical-state optimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes both t = 0 and t = 1. Bell and pure-product projectors attain the respective values.",
+      "clause": "pointwise-sharpness",
+      "conclusion": "The same witness has centre length t and reaches the universal upper bound.",
+      "definitions": "Sharpness is for the envelope at a fixed centre length, as in the horizontal axis of Figure 2.",
+      "dependencies": "The same functions and density assumptions as in the first conjunct.",
+      "hypotheses": "Only the interval bounds on t are required. The witness satisfies both density hypotheses.",
+      "nonvacuity": "Projectors onto |a⟩⊗|0⟩ and products of mixed Alice states with pure Bob furnish admissible density matrices. The latter allow every centre length, and the cited upstream witness attains the bound at each length.",
+      "quantifiers": "For every real t in the closed interval [0,1], the state witness may depend on t.",
+      "scope_and_credit": "This clause spells out “tightly bounded” in Conjecture 2. TrureTuring’s fixed result gives a density witness for every t.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0034c4efab05fd08cd83aa17c13c4c3c535c6dbc607e9d6986a0e047251ec1a2",
+  "repository": "lean4human/L4H-20261208-224952-C726-MilneJenningsJevticRudolphFullyEntangledFraction",
+  "reviewer_operation": "site-review-ZwQ5cGlSn5YOoMz105seWsn7GrlgfE9UfDA8V_TcAG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and decoded bilingual publication agree with the original conjecture and Figure 2. The general density domain, Alice-versus-Bob orientation, pure Bob marginal convention, Euclidean magnitude and normalized overlap all match the cited definitions. Pointwise attainment expresses the tight bound stated by Conjecture 2. The original paper supplies Figure 2 for general states and proves the optimum on canonical states in Theorem 3. The fixed upstream result concerns the full general statement.",
+  "source_digest": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51",
+  "target_id": "proposition"
+}
