@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The state $\\rho$ is a positive semidefinite $4\\times4$ complex matrix with trace one.",
+      "id": "two-qubit-density",
+      "lean_fragment": "∀ ρ : QubitPairMatrix, ρ.PosSemidef → trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The centre is $\\vec c=(\\boldsymbol a-T\\boldsymbol b)/(1-\\lVert\\boldsymbol b\\rVert_2^2)$ if $\\lVert\\boldsymbol b\\rVert_2<1$. If $\\lVert\\boldsymbol b\\rVert_2=1$, the ellipsoid is the single point $\\boldsymbol a$ and $\\vec c=\\boldsymbol a$.",
+      "id": "alice-steering-centre",
+      "lean_fragment": "if fefEuclideanLength (fefBlochB ρ) = 1 then fefBlochA ρ\n  else fun i =>\n    (fefBlochA ρ i - ∑ j, fefCorrelation ρ i j * fefBlochB ρ j) /\n      (1 - fefEuclideanLength (fefBlochB ρ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the maximum is over unit vectors whose two reduced density matrices are both $I_2/2$.",
+      "id": "fully-entangled-overlap",
+      "lean_fragment": "sSup {f | ∃ e, fefIsMaximallyEntangled e ∧ f = (star e ⬝ᵥ (ρ *ᵥ e)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $f(\\rho)\\le 1-c(\\rho)/2$ for all $\\rho$",
+      "id": "general-upper-bound",
+      "lean_fragment": "fullyEntangledFraction ρ ≤ 1 - fefEuclideanLength (fefCentre ρ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $t\\in[0,1]$ there is a two-qubit density matrix $\\rho$ with $c(\\rho)=t$ and $f(\\rho)=1-t/2$.",
+      "id": "pointwise-sharpness",
+      "lean_fragment": "∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∃ ρ : QubitPairMatrix,\n    ρ.PosSemidef ∧ trace ρ = 1 ∧ fefEuclideanLength (fefCentre ρ) = t ∧\n      fullyEntangledFraction ρ = 1 - t / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa1446981ceab37d3838d8587cc16159fef964d5",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 2 gives the sharp envelope f(ρ) ≤ 1 − c(ρ)/2, with equality possible at every prescribed centre length in [0,1].",
+      "credit": "Antony Milne, David Jennings, Sania Jevtic and Terry Rudolph posed Conjecture 2 in 2014, arXiv:1404.3951v2, §V, p. 4. Theorem 3 proves the canonical-state optimum. Jevtic, Pusey, Jennings and Rudolph give the centre convention in arXiv:1303.4724v2. The cited fixed TrureTuring theorem proves the general-state conjecture.",
+      "motivation": "The length of the steering-ellipsoid centre gives a geometric parameter for comparing the maximally entangled overlap of two-qubit states.",
+      "statement": "For every two-qubit density matrix $\\rho$, let $c(\\rho)=\\lVert\\vec c(\\rho)\\rVert_2$ be the Euclidean length of the centre of Alice's steering ellipsoid. The fully entangled fraction is\n\\[\nf(\\rho)=\\max_{\\lvert\\phi\\rangle}\\langle\\phi\\lvert\\rho\\rvert\\phi\\rangle,\n\\]\nwhere the maximum is over unit vectors whose two reduced density matrices are both $I_2/2$.\n\nProve or disprove that $f(\\rho)\\le 1-c(\\rho)/2$ for all $\\rho$ and that the bound is sharp at every centre length. Precisely, for every real $t\\in[0,1]$ there is a two-qubit density matrix $\\rho$ with $c(\\rho)=t$ and $f(\\rho)=1-t/2$.",
+      "title": "Milne–Jennings–Jevtic–Rudolph Conjecture 2 on the fully entangled fraction"
+    },
+    "zh": {
+      "contribution": "猜想 2 给出完全纠缠分数的紧上界 f(ρ) ≤ 1 − c(ρ)/2，并要求每个给定中心长度 t∈[0,1] 都存在等号实例。",
+      "credit": "Antony Milne、David Jennings、Sania Jevtic 与 Terry Rudolph 于 2014 年提出猜想 2，见 arXiv:1404.3951v2 第 V 节第 4 页。定理 3 证明规范态的最优值。Jevtic、Pusey、Jennings 与 Rudolph 给出一般态的中心公式和纯 Bob 边缘态约定。引文所固定的 TrureTuring 定理证明一般态猜想。",
+      "motivation": "导引椭球中心的欧氏长度提供一个几何参数，用来比较双量子比特态与最大纠缠纯态的重叠。",
+      "statement": "对任意双量子比特密度矩阵 $\\rho$，记 $c(\\rho)=\\lVert\\vec c(\\rho)\\rVert_2$ 为 Alice 的量子导引椭球中心的欧氏长度。完全纠缠分数定义为\n\\[\nf(\\rho)=\\max_{\\lvert\\phi\\rangle}\\langle\\phi\\lvert\\rho\\rvert\\phi\\rangle,\n\\]\n其中最大值取遍两个约化密度矩阵均为 $I_2/2$ 的单位向量。\n\n证明或否证如下命题。对所有 $\\rho$，有 $f(\\rho)\\le 1-c(\\rho)/2$，且上界在每个中心长度上均可达到。具体而言，对每个实数 $t\\in[0,1]$，存在双量子比特密度矩阵 $\\rho$ 使得 $c(\\rho)=t$ 且 $f(\\rho)=1-t/2$。",
+      "title": "Milne–Jennings–Jevtic–Rudolph 关于完全纠缠分数的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224952-C726-MilneJenningsJevticRudolphFullyEntangledFraction",
+  "review_scope": {
+    "boundary_cases": "Pure Bob marginals are covered by the single-point ellipsoid convention. Lengths 0 and 1 are included in the sharpness assertion.",
+    "correspondence": {
+      "conclusion": "A universal geometric upper bound and exact attainment by at least one density operator for every length in the closed interval.",
+      "correspondence": "The frozen Lean uses the usual Pauli matrices and partial traces on the product basis. Closedness, compactness and a Bell witness identify the real supremum with the maximum. The two Lean conjuncts match the inequality and its pointwise sharpness.",
+      "definitions": "On C² ⊗ C², the trace of the state against Pauli products supplies the two Bloch vectors and T. Jevtic et al. supply the piecewise centre. The maximally entangled overlap is optimized over unit vectors with maximally mixed marginals.",
+      "hypotheses": "All two-qubit density operators are allowed. The only state assumptions are positive semidefiniteness and trace one.",
+      "reviewer": "site-review-ZwQ5cGlSn5YOoMz105seWsn7GrlgfE9UfDA8V_TcAG4",
+      "scope": "Theorem 3 concerns canonical states. The general-state CHSH bound is Conjecture 1. Section IV discusses canonical negativity, and the outlook asks about higher-dimensional analogues.",
+      "source_statement": "arXiv:1404.3951v2, §V, Conjecture 2, p. 4. Section III, p. 2 defines f, and Figure 2 identifies c as the centre magnitude. v1, §V, p. 3 poses the same conjecture."
+    },
+    "dependencies": "Section III and the companion steering-ellipsoid paper fix the mathematical definitions. The Lean target uses only Mathlib.",
+    "domains": "Complex density operators on C² ⊗ C², real three-dimensional Bloch vectors and real centre lengths.",
+    "nonvacuity": "A Bell projector is a density operator and a Bell vector gives a valid overlap test. A pure product state realizes the pure Bob marginal branch.",
+    "preparer": "site-publication-fa1446981ceab37d3838d8587cc16159fef964d5",
+    "reviewer": "site-review-ZwQ5cGlSn5YOoMz105seWsn7GrlgfE9UfDA8V_TcAG4",
+    "source_sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51",
+    "target_digest": "51c7db3b950c6e1857dbd5de790b6fcfbf7bf7ed98da9ac19ae146dbe3387012"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antony Milne",
+      "David Jennings",
+      "Sania Jevtic",
+      "Terry Rudolph"
+    ],
+    "locator": "arXiv:1404.3951v2, §V, Conjecture 2 (p. 4), with the definition of the fully entangled fraction in §III (p. 2).",
+    "path": "README.md",
+    "prior_credit": "Milne, Jennings, Jevtic and Rudolph prove the canonical-state optimum in Theorem 3 and pose the general-state bound in Conjecture 2 with numerical evidence in Figure 2. Jevtic, Pusey, Jennings and Rudolph give the centre formula and pure Bob marginal convention. TrureTuring proves the general bound and exact attainment at every centre length in SteeringEllipsoidFullyEntangledFraction.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "revision": "fa1446981ceab37d3838d8587cc16159fef964d5",
+    "sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51"
+  },
+  "source_digest": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51",
+  "sources": {
+    "README.md": {
+      "sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.LinearAlgebra.Matrix.PosDef\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev QubitPairMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- The Pauli matrices in the order X, Y, Z. -/\nnoncomputable def fefPauli (i : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=\n  (![!![0, 1; 1, 0], !![0, -Complex.I; Complex.I, 0], !![1, 0; 0, -1]] :\n    Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) i\n\nnoncomputable def fefBlochA (ρ : QubitPairMatrix) (i : Fin 3) : ℝ :=\n  (trace (ρ * (fefPauli i ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)))).re\n\nnoncomputable def fefBlochB (ρ : QubitPairMatrix) (j : Fin 3) : ℝ :=\n  (trace (ρ * ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ fefPauli j))).re\n\nnoncomputable def fefCorrelation (ρ : QubitPairMatrix) (i j : Fin 3) : ℝ :=\n  (trace (ρ * (fefPauli i ⊗ₖ fefPauli j))).re\n\nnoncomputable def fefEuclideanLength (v : Fin 3 → ℝ) : ℝ :=\n  Real.sqrt (∑ i, v i ^ 2)\n\n/-- Centre of Alice's steering ellipsoid, including the pure Bob marginal case. -/\nnoncomputable def fefCentre (ρ : QubitPairMatrix) : Fin 3 → ℝ :=\n  if fefEuclideanLength (fefBlochB ρ) = 1 then fefBlochA ρ\n  else fun i =>\n    (fefBlochA ρ i - ∑ j, fefCorrelation ρ i j * fefBlochB ρ j) /\n      (1 - fefEuclideanLength (fefBlochB ρ) ^ 2)\n\nnoncomputable def fefTraceOutAlice (ρ : QubitPairMatrix) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun b d => ∑ a, ρ (a, b) (a, d)\n\nnoncomputable def fefTraceOutBob (ρ : QubitPairMatrix) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun a c => ∑ b, ρ (a, b) (c, b)\n\n/-- A unit vector whose two marginal density matrices are the maximally mixed state. -/\ndef fefIsMaximallyEntangled (e : Fin 2 × Fin 2 → ℂ) : Prop :=\n  ∑ k, ‖e k‖ ^ 2 = 1 ∧\n    fefTraceOutBob (vecMulVec e (star e)) = (1 / 2 : ℂ) • 1 ∧\n    fefTraceOutAlice (vecMulVec e (star e)) = (1 / 2 : ℂ) • 1\n\n/-- The maximally entangled overlap, expressed as a supremum over pure states. -/\nnoncomputable def fullyEntangledFraction (ρ : QubitPairMatrix) : ℝ :=\n  sSup {f | ∃ e, fefIsMaximallyEntangled e ∧ f = (star e ⬝ᵥ (ρ *ᵥ e)).re}\n\n/-- Milne, Jennings, Jevtic and Rudolph, Conjecture 2 of arXiv:1404.3951v2. -/\ndef wishpool_target_prop : Prop :=\n  (∀ ρ : QubitPairMatrix, ρ.PosSemidef → trace ρ = 1 →\n    fullyEntangledFraction ρ ≤ 1 - fefEuclideanLength (fefCentre ρ) / 2) ∧\n  (∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∃ ρ : QubitPairMatrix,\n    ρ.PosSemidef ∧ trace ρ = 1 ∧ fefEuclideanLength (fefCentre ρ) = t ∧\n      fullyEntangledFraction ρ = 1 - t / 2)\n",
+    "state": "preparing",
+    "target_digest": "51c7db3b950c6e1857dbd5de790b6fcfbf7bf7ed98da9ac19ae146dbe3387012"
+  },
+  "target_id": "proposition"
+}
