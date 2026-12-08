@@ -24,6 +24,30 @@
           "value": "该猜想确定了任意双量子比特态在每个导引椭球中心长度下的最大纠缠态重叠。结合原文第 V 节中的保真度关系，也可确定每个中心长度下的最高隐形传态保真度。"
         }
       },
+      "review": {
+        "boundary_cases": "Pure Bob marginals are covered by the single-point ellipsoid convention. Lengths 0 and 1 are included in the sharpness assertion.",
+        "correspondence": {
+          "conclusion": "A universal geometric upper bound and exact attainment by at least one density operator for every length in the closed interval.",
+          "correspondence": "The frozen Lean uses the usual Pauli matrices and partial traces on the product basis. Closedness, compactness and a Bell witness identify the real supremum with the maximum. The two Lean conjuncts match the inequality and its pointwise sharpness.",
+          "definitions": "On C² ⊗ C², the trace of the state against Pauli products supplies the two Bloch vectors and T. Jevtic et al. supply the piecewise centre. The maximally entangled overlap is optimized over unit vectors with maximally mixed marginals.",
+          "hypotheses": "All two-qubit density operators are allowed. The only state assumptions are positive semidefiniteness and trace one.",
+          "reviewer": "site-review-ZwQ5cGlSn5YOoMz105seWsn7GrlgfE9UfDA8V_TcAG4",
+          "scope": "Theorem 3 concerns canonical states. The general-state CHSH bound is Conjecture 1. Section IV discusses canonical negativity, and the outlook asks about higher-dimensional analogues.",
+          "source_statement": "arXiv:1404.3951v2, §V, Conjecture 2, p. 4. Section III, p. 2 defines f, and Figure 2 identifies c as the centre magnitude. v1, §V, p. 3 poses the same conjecture."
+        },
+        "dependencies": "Section III and the companion steering-ellipsoid paper fix the mathematical definitions. The Lean target uses only Mathlib.",
+        "domains": "Complex density operators on C² ⊗ C², real three-dimensional Bloch vectors and real centre lengths.",
+        "evidence": {
+          "audit_sha256": "e44f9314c134afa6b277b744b02e3c78f55a9ada9e2b43fa4dc3da2ae0b4fc7d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0034c4efab05fd08cd83aa17c13c4c3c535c6dbc607e9d6986a0e047251ec1a2"
+        },
+        "nonvacuity": "A Bell projector is a density operator and a Bell vector gives a valid overlap test. A pure product state realizes the pure Bob marginal branch.",
+        "preparer": "site-publication-fa1446981ceab37d3838d8587cc16159fef964d5",
+        "reviewer": "site-review-ZwQ5cGlSn5YOoMz105seWsn7GrlgfE9UfDA8V_TcAG4",
+        "source_sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51",
+        "target_digest": "51c7db3b950c6e1857dbd5de790b6fcfbf7bf7ed98da9ac19ae146dbe3387012"
+      },
       "source": {
         "authors": [
           "Antony Milne",
@@ -37,7 +61,7 @@
         "revision": "fa1446981ceab37d3838d8587cc16159fef964d5",
         "sha256": "76635ab2c1a25c07d8b34e9a50bade9740f3bd31e69222525bb2a7aef69d9c51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51c7db3b950c6e1857dbd5de790b6fcfbf7bf7ed98da9ac19ae146dbe3387012"
     }
   }
